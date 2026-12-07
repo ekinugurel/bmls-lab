@@ -100,7 +100,7 @@ In the PI section of `V1`, find the link list under the bio paragraphs:
 ```jsx
 {[
   ["CV","files/CV_EU.pdf",false],
-  ["Google Scholar","https://scholar.google.com/citations?user=Xp6PAL0AAAAJ&hl=en&oi=ao",false],
+  ["Google Scholar","https://scholar.google.com/citations?user=bXA_zc8AAAAJ&hl=en&oi=ao",false],
   ["GitHub","https://github.com/ekinugurel",false],
   ["Email","mailto:eugurel@Central.UH.EDU",false],
 ].map(([l,href,isReq])=>(
