@@ -6,6 +6,7 @@
   <title>BMLS Lab — University of Houston</title>
   <meta name="ext-resource-dependency" content="uploads/IMG_3620.jpeg" data-resource-id="profilePhoto"/>
   <meta name="ext-resource-dependency" content="uploads/saba-sohrabi.jpg" data-resource-id="sabaPhoto"/>
+  <meta name="ext-resource-dependency" content="uploads/muhammad-ahmad.jpg" data-resource-id="muhammadPhoto"/>
   <meta name="ext-resource-dependency" content="uploads/research-demand.svg" data-resource-id="figDemand"/>
   <meta name="ext-resource-dependency" content="uploads/research-mobility.png" data-resource-id="figMobility"/>
   <meta name="ext-resource-dependency" content="uploads/research-coevolution.png" data-resource-id="figCoevolution"/>
@@ -309,6 +310,18 @@ const STUDENTS = [
     bio:[
       "Saba Sohrabi is a Ph.D. student in Industrial and Systems Engineering at the University of Houston, advised by Dr. Ekin Uğurel. She received her B.S. in Civil Engineering from Sharif University of Technology and her M.S. in Civil Engineering from Stony Brook University.",
       "Her research focuses on human decision making and the role of emerging technologies, particularly artificial intelligence, in everyday life. She is interested in how people develop trust in AI recommendations, how these recommendations influence travel behavior and daily activities, and how human centered systems can improve mobility and accessibility. Her background in transportation engineering and spatial analysis provides a foundation for exploring these questions. Outside the lab, she enjoys going to the gym.",
+    ],
+  },
+];
+
+const UNDERGRADS = [
+  {
+    name:"Muhammad Moeed Ahmad",
+    role:"Undergraduate Student, Industrial and Systems Engineering",
+    photo:"uploads/muhammad-ahmad.jpg",
+    photoId:"muhammadPhoto",
+    bio:[
+      "Muhammad Moeed Ahmad is a junior studying Industrial Engineering at the University of Houston. He works with Dr. Ekin Uğurel in the BMLS Lab, where he studies how algorithmic recommendations influence human decision-making. Outside of research, he is active in campus organizations, taking on leadership roles and contributing to student-led initiatives and events.",
     ],
   },
 ];
@@ -671,17 +684,21 @@ const V1 = () => {
             </div>
           </div>
 
-          {/* PHD STUDENTS */}
-          <h3 className="v1-subhead">PhD students</h3>
-          {STUDENTS.map(st=>(
-            <div key={st.name} className="v1-person">
-              <img className="v1-photo" src={window.__resources?.[st.photoId] || st.photo} alt={st.name}/>
-              <div>
-                <h3 className="v1-h3 v1-name">{st.name}</h3>
-                <p className="v1-affil">{st.role}</p>
-                {st.bio.map((para,i)=><p key={i}>{para}</p>)}
-              </div>
-            </div>
+          {/* STUDENTS: PhD (STUDENTS) and undergraduate (UNDERGRADS) */}
+          {[["PhD students",STUDENTS],["Undergraduate students",UNDERGRADS]].filter(([,list])=>list.length>0).map(([heading,list])=>(
+            <React.Fragment key={heading}>
+              <h3 className="v1-subhead">{heading}</h3>
+              {list.map(st=>(
+                <div key={st.name} className="v1-person">
+                  <img className="v1-photo" src={window.__resources?.[st.photoId] || st.photo} alt={st.name}/>
+                  <div>
+                    <h3 className="v1-h3 v1-name">{st.name}</h3>
+                    <p className="v1-affil">{st.role}</p>
+                    {st.bio.map((para,i)=><p key={i}>{para}</p>)}
+                  </div>
+                </div>
+              ))}
+            </React.Fragment>
           ))}
         </Section>
 

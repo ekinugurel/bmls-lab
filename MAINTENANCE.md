@@ -13,7 +13,8 @@ build_index.py       ← regenerates index.html from BMLS Lab.html
 fonts/               ← Source Serif 4 + Source Sans 3 (self-hosted, SIL Open Font License)
 uploads/
   IMG_3620.jpeg      ← your profile photo (embedded in index.html; not in the repo)
-  saba-sohrabi.jpg   ← student photo
+  saba-sohrabi.jpg   ← student photos
+  muhammad-ahmad.jpg
   research-*.png/svg ← research figures
   bmls-fork-v2.png         ← lab icon with "BMLS" wordmark (original; used for link previews)
   bmls-fork-v2-small.png   ← lab icon, heavy strokes (original; source of the favicons)
@@ -77,7 +78,7 @@ In the `V1` component, find the comment `{/* PEOPLE — PI BIO */}`. The title/a
 </p>
 ```
 
-Students are in the `STUDENTS` array near the top of the file.
+PhD students are in the `STUDENTS` array and undergraduates in the `UNDERGRADS` array, both near the top of the file. Each person's photo also needs a `<meta name="ext-resource-dependency" …>` tag in `<head>` (see `sabaPhoto` / `muhammadPhoto`). Use a JPEG of about 600 px so the page stays small.
 
 ---
 
