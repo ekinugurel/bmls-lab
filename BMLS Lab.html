@@ -7,6 +7,7 @@
   <meta name="ext-resource-dependency" content="uploads/IMG_3620.jpeg" data-resource-id="profilePhoto"/>
   <meta name="ext-resource-dependency" content="uploads/saba-sohrabi.jpg" data-resource-id="sabaPhoto"/>
   <meta name="ext-resource-dependency" content="uploads/muhammad-ahmad.jpg" data-resource-id="muhammadPhoto"/>
+  <meta name="ext-resource-dependency" content="uploads/owen-mabbott.jpg" data-resource-id="owenPhoto"/>
   <meta name="ext-resource-dependency" content="uploads/research-demand.svg" data-resource-id="figDemand"/>
   <meta name="ext-resource-dependency" content="uploads/research-mobility.png" data-resource-id="figMobility"/>
   <meta name="ext-resource-dependency" content="uploads/research-coevolution.png" data-resource-id="figCoevolution"/>
@@ -322,6 +323,20 @@ const UNDERGRADS = [
     photoId:"muhammadPhoto",
     bio:[
       "Muhammad Moeed Ahmad is a junior studying Industrial Engineering at the University of Houston. He works with Dr. Ekin Uğurel in the BMLS Lab, where he studies how algorithmic recommendations influence human decision-making. Outside of research, he is active in campus organizations, taking on leadership roles and contributing to student-led initiatives and events.",
+    ],
+  },
+];
+
+const COLLABORATORS = [
+  {
+    name:"Owen Mabbott",
+    role:"Research Collaborator; Founder, Omility",
+    photo:"uploads/owen-mabbott.jpg",
+    photoId:"owenPhoto",
+    bio:[
+      "Owen Mabbott is a Research Collaborator with the BMLS Lab and the founder of Omility, a fleet decarbonisation technology company.",
+      "He holds an M.Sc. in Management Information Systems from the University of Bremen. His master’s research used real-world vehicle and journey data to examine fleet electrification, including work conducted with the KIOS Research and Innovation Center of Excellence at the University of Cyprus.",
+      "His research interests include commercial fleet electrification, driver behaviour, transport-energy modelling, and data-driven decarbonisation decisions. He previously worked at Ford Motor Company, Shell, and Powerfleet. Outside the lab, he enjoys travelling, fitness, and teaching group exercise classes.",
     ],
   },
 ];
@@ -684,8 +699,8 @@ const V1 = () => {
             </div>
           </div>
 
-          {/* STUDENTS: PhD (STUDENTS) and undergraduate (UNDERGRADS) */}
-          {[["PhD students",STUDENTS],["Undergraduate students",UNDERGRADS]].filter(([,list])=>list.length>0).map(([heading,list])=>(
+          {/* STUDENTS AND COLLABORATORS: PhD (STUDENTS), undergraduate (UNDERGRADS), research collaborators (COLLABORATORS) */}
+          {[["PhD students",STUDENTS],["Undergraduate students",UNDERGRADS],["Research collaborators",COLLABORATORS]].filter(([,list])=>list.length>0).map(([heading,list])=>(
             <React.Fragment key={heading}>
               <h3 className="v1-subhead">{heading}</h3>
               {list.map(st=>(

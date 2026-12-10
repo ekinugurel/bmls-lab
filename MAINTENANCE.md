@@ -15,6 +15,7 @@ uploads/
   IMG_3620.jpeg      ← your profile photo (embedded in index.html; not in the repo)
   saba-sohrabi.jpg   ← student photos
   muhammad-ahmad.jpg
+  owen-mabbott.jpg
   research-*.png/svg ← research figures
   bmls-fork-v2.png         ← lab icon with "BMLS" wordmark (original; used for link previews)
   bmls-fork-v2-small.png   ← lab icon, heavy strokes (original; source of the favicons)
@@ -78,7 +79,7 @@ In the `V1` component, find the comment `{/* PEOPLE — PI BIO */}`. The title/a
 </p>
 ```
 
-PhD students are in the `STUDENTS` array and undergraduates in the `UNDERGRADS` array, both near the top of the file. Each person's photo also needs a `<meta name="ext-resource-dependency" …>` tag in `<head>` (see `sabaPhoto` / `muhammadPhoto`). Use a JPEG of about 600 px so the page stays small.
+PhD students are in the `STUDENTS` array, undergraduates in `UNDERGRADS`, and research collaborators in `COLLABORATORS`, all near the top of the file. Each list gets its own heading in the People section, and an empty list is hidden. Each person's photo also needs a `<meta name="ext-resource-dependency" …>` tag in `<head>` (see `sabaPhoto`, `muhammadPhoto`, `owenPhoto`). Use a JPEG of about 600 px so the page stays small.
 
 ---
 
